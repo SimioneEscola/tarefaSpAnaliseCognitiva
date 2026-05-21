@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tarefa SP 2026 — Análise pelas Ciências Cognitivas</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0e0c0a;
+  --paper: #f7f4ee;
+  --cream: #ede9df;
+  --rule: #d6d0c4;
+  --teal: #0e7490;
+  --teal-l: #cff4fc;
+  --amber: #92400e;
+  --amber-l: #fef3c7;
+  --rose: #9f1239;
+  --rose-l: #ffe4e6;
+  --sage: #166534;
+  --sage-l: #dcfce7;
+  --indigo: #3730a3;
+  --indigo-l: #e0e7ff;
+  --slate: #334155;
+  --gold: #b45309;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 120% 80% at 60% 40%, #1e3a5f 0%, transparent 60%),
+    radial-gradient(ellipse 80% 60% at 10% 80%, #0e3d2f 0%, transparent 50%),
+    radial-gradient(ellipse 60% 50% at 90% 10%, #3d1a0e 0%, transparent 50%);
+}
+
+/* Brain outline SVG grid background */
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.06;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.3) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.3) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 80px 8vw;
+  max-width: 900px;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(14, 116, 144, 0.25);
+  border: 1px solid rgba(14, 116, 144, 0.5);
+  color: #67e8f9;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 3px;
+  margin-bottom: 28px;
+  animation: fadeUp 0.6s ease both;
+}
+
+.hero-tag::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: #22d3ee;
+  border-radius: 50%;
+  animation: blink 1.5s infinite;
+}
+
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+.hero-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.8rem, 6vw, 5.5rem);
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.0;
+  margin-bottom: 16px;
+  animation: fadeUp 0.7s 0.1s ease both;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: #fbbf24;
+}
+
+.hero-subtitle {
+  font-size: 1.05rem;
+  color: rgba(255,255,255,0.55);
+  font-weight: 300;
+  max-width: 520px;
+  line-height: 1.7;
+  margin-bottom: 40px;
+  animation: fadeUp 0.7s 0.2s ease both;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #fbbf24;
+  color: #0e0c0a;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  padding: 14px 28px;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: all 0.2s;
+  animation: fadeUp 0.7s 0.3s ease both;
+}
+
+.hero-cta:hover { background: #f59e0b; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(251,191,36,0.3); }
+.hero-cta svg { width: 16px; height: 16px; }
+
+/* Stats bar at bottom of hero */
+.hero-stats {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  border-top: 1px solid rgba(255,255,255,0.08);
+  animation: fadeUp 0.8s 0.4s ease both;
+}
+
+.hero-stat {
+  padding: 28px 32px;
+  border-right: 1px solid rgba(255,255,255,0.06);
+}
+.hero-stat:last-child { border-right: none; }
+.hero-stat .stat-num {
+  font-family: 'Fraunces', serif;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: #fbbf24;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.hero-stat .stat-label {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── INTRO STRIP ── */
+.intro-strip {
+  background: var(--teal);
+  color: #fff;
+  padding: 22px 8vw;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.intro-strip strong { font-weight: 600; }
+.intro-strip .strip-icon { font-size: 1.2rem; flex-shrink: 0; }
+
+/* ── MAIN ── */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 5vw;
+}
+
+/* ── SECTION LABEL ── */
+.section-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-eyebrow::before {
+  content: '';
+  width: 28px; height: 1px;
+  background: var(--teal);
+}
+
+/* ── SECTION HEADING ── */
+.section-heading {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(1.8rem, 3.5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink);
+  margin-bottom: 48px;
+}
+
+/* ── CARDS GRID ── */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 22px;
+  margin-bottom: 80px;
+}
+
+/* ── INSIGHT CARD ── */
+.insight-card {
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative;
+}
+
+.insight-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+}
+
+.card-accent {
+  height: 4px;
+  width: 100%;
+}
+
+.card-body {
+  padding: 24px 26px 20px;
+  background: #fff;
+}
+
+.card-number {
+  font-family: 'Fraunces', serif;
+  font-size: 3.5rem;
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 12px;
+  opacity: 0.1;
+  position: absolute;
+  top: 12px;
+  right: 18px;
+}
+
+.card-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  font-size: 1.3rem;
+}
+
+.card-tag {
+  display: inline-block;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 3px;
+  margin-bottom: 10px;
+}
+
+.card-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 12px;
+}
+
+.card-text {
+  font-size: 0.83rem;
+  line-height: 1.65;
+  color: var(--slate);
+}
+
+.card-text strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Author chip */
+.author-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #f0ece4;
+}
+
+.author-chip {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  padding: 3px 9px;
+  border-radius: 2px;
+  border: 1px solid;
+}
+
+/* Card color variants */
+.v-teal .card-accent { background: linear-gradient(90deg, #0e7490, #22d3ee); }
+.v-teal .card-number { color: #0e7490; }
+.v-teal .card-icon-wrap { background: var(--teal-l); }
+.v-teal .card-tag { background: var(--teal-l); color: var(--teal); border: 1px solid #a5f3fc; }
+.v-teal .card-title { color: var(--teal); }
+.v-teal .author-chip { color: var(--teal); border-color: #a5f3fc; background: var(--teal-l); }
+
+.v-amber .card-accent { background: linear-gradient(90deg, #92400e, #f59e0b); }
+.v-amber .card-number { color: #92400e; }
+.v-amber .card-icon-wrap { background: var(--amber-l); }
+.v-amber .card-tag { background: var(--amber-l); color: var(--amber); border: 1px solid #fde68a; }
+.v-amber .card-title { color: var(--amber); }
+.v-amber .author-chip { color: var(--amber); border-color: #fde68a; background: var(--amber-l); }
+
+.v-rose .card-accent { background: linear-gradient(90deg, #9f1239, #f43f5e); }
+.v-rose .card-number { color: #9f1239; }
+.v-rose .card-icon-wrap { background: var(--rose-l); }
+.v-rose .card-tag { background: var(--rose-l); color: var(--rose); border: 1px solid #fecdd3; }
+.v-rose .card-title { color: var(--rose); }
+.v-rose .author-chip { color: var(--rose); border-color: #fecdd3; background: var(--rose-l); }
+
+.v-sage .card-accent { background: linear-gradient(90deg, #166534, #22c55e); }
+.v-sage .card-number { color: #166534; }
+.v-sage .card-icon-wrap { background: var(--sage-l); }
+.v-sage .card-tag { background: var(--sage-l); color: var(--sage); border: 1px solid #bbf7d0; }
+.v-sage .card-title { color: var(--sage); }
+.v-sage .author-chip { color: var(--sage); border-color: #bbf7d0; background: var(--sage-l); }
+
+.v-indigo .card-accent { background: linear-gradient(90deg, #3730a3, #818cf8); }
+.v-indigo .card-number { color: #3730a3; }
+.v-indigo .card-icon-wrap { background: var(--indigo-l); }
+.v-indigo .card-tag { background: var(--indigo-l); color: var(--indigo); border: 1px solid #c7d2fe; }
+.v-indigo .card-title { color: var(--indigo); }
+.v-indigo .author-chip { color: var(--indigo); border-color: #c7d2fe; background: var(--indigo-l); }
+
+.v-gold .card-accent { background: linear-gradient(90deg, #b45309, #fbbf24); }
+.v-gold .card-number { color: #b45309; }
+.v-gold .card-icon-wrap { background: #fef3c7; }
+.v-gold .card-tag { background: #fef3c7; color: var(--gold); border: 1px solid #fde68a; }
+.v-gold .card-title { color: var(--gold); }
+.v-gold .author-chip { color: var(--gold); border-color: #fde68a; background: #fef3c7; }
+
+/* ── VISUAL DIAGRAM SECTIONS ── */
+
+/* Memory curve diagram */
+.diagram-section {
+  margin-bottom: 80px;
+  padding: 48px;
+  background: var(--ink);
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.diagram-section .diagram-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 30% 50%, #1e3a5f 0%, transparent 60%);
+}
+
+.diagram-section .section-eyebrow { color: #22d3ee; }
+.diagram-section .section-eyebrow::before { background: #22d3ee; }
+.diagram-section .section-heading { color: #fff; margin-bottom: 40px; }
+
+/* Spacing diagram */
+.spacing-viz {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.spacing-timeline {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 6px;
+  padding: 24px;
+}
+
+.timeline-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.timeline-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.timeline-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.timeline-row-label {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.6);
+  width: 70px;
+  flex-shrink: 0;
+  text-align: right;
+  font-family: 'DM Mono', monospace;
+}
+
+.bar-track {
+  flex: 1;
+  height: 10px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 3px;
+  position: relative;
+  overflow: visible;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  position: relative;
+}
+
+.bar-dot {
+  position: absolute;
+  right: -5px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  border: 2px solid;
+}
+
+/* Forgetting curve SVG */
+.curve-container {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 6px;
+  padding: 24px;
+}
+
+.curve-svg {
+  width: 100%;
+  height: 180px;
+}
+
+/* ── THREE BLOCKS DIAGRAM ── */
+.blocks-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  margin-bottom: 80px;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+.block-panel {
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.block-num {
+  font-family: 'Fraunces', serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.block-icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.block-name {
+  font-family: 'Fraunces', serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.block-science {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  opacity: 0.8;
+  border-top: 1px solid rgba(255,255,255,0.15);
+  padding-top: 10px;
+  margin-top: 4px;
+}
+
+.block-desc {
+  font-size: 0.8rem;
+  line-height: 1.6;
+  opacity: 0.85;
+}
+
+.bp-retomada { background: #0e7490; color: #fff; }
+.bp-aplicacao { background: #166534; color: #fff; }
+.bp-sistematizacao { background: #3730a3; color: #fff; }
+
+/* Arrow between blocks */
+.blocks-arrows {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  margin-bottom: 6px;
+  text-align: center;
+  font-size: 1.2rem;
+  color: var(--muted);
+}
+
+/* ── LOAD DIAGRAM ── */
+.load-diagram {
+  background: var(--cream);
+  border-radius: 8px;
+  padding: 48px;
+  margin-bottom: 80px;
+  border: 1px solid var(--rule);
+}
+
+.load-bars {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px;
+  margin-top: 32px;
+}
+
+.load-bar-item {
+  text-align: center;
+}
+
+.load-bar-label {
+  font-family: 'Fraunces', serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.load-bar-visual {
+  height: 120px;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  position: relative;
+  background: #fff;
+  border: 1px solid var(--rule);
+}
+
+.load-bar-fill {
+  width: 100%;
+  border-radius: 0 0 5px 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: #fff;
+  padding: 4px;
+  transition: height 1s ease;
+}
+
+.load-desc {
+  font-size: 0.72rem;
+  color: var(--slate);
+  margin-top: 8px;
+  line-height: 1.5;
+}
+
+/* ── CONCLUSION ── */
+.conclusion {
+  background: var(--ink);
+  border-radius: 8px;
+  padding: 64px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 40px;
+}
+
+.conclusion-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 100% 80% at 50% 50%, #1a3a5c 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.conclusion-icon {
+  font-size: 3rem;
+  margin-bottom: 24px;
+  display: block;
+  position: relative;
+  z-index: 2;
+}
+
+.conclusion-heading {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(1.6rem, 3vw, 2.5rem);
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.conclusion-text {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.7);
+  max-width: 680px;
+  margin: 0 auto 32px;
+  line-height: 1.8;
+  position: relative;
+  z-index: 2;
+}
+
+.conclusion-verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(251,191,36,0.15);
+  border: 1px solid rgba(251,191,36,0.4);
+  color: #fbbf24;
+  font-family: 'Fraunces', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 14px 28px;
+  border-radius: 4px;
+  position: relative;
+  z-index: 2;
+}
+
+/* ── FOOTER REFS ── */
+.refs {
+  padding: 32px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.refs-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--slate);
+  margin-bottom: 16px;
+}
+
+.refs-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ref-chip {
+  font-size: 0.7rem;
+  background: var(--cream);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 4px 10px;
+  color: var(--slate);
+  font-family: 'DM Mono', monospace;
+}
+
+/* ── PULL QUOTE ── */
+.pull-quote {
+  border-left: 3px solid var(--teal);
+  padding: 16px 22px;
+  background: var(--teal-l);
+  border-radius: 0 6px 6px 0;
+  margin: 16px 0 8px;
+  font-family: 'Fraunces', serif;
+  font-size: 0.92rem;
+  font-style: italic;
+  color: var(--teal);
+  line-height: 1.6;
+}
+
+/* ── SCROLL REVEAL ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* responsive */
+@media (max-width: 768px) {
+  .spacing-viz { grid-template-columns: 1fr; }
+  .blocks-row { grid-template-columns: 1fr; }
+  .load-bars { grid-template-columns: 1fr; }
+  .cards-grid { grid-template-columns: 1fr; }
+  .hero-content { padding: 60px 6vw; }
+  .conclusion { padding: 40px 24px; }
+  .diagram-section { padding: 32px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag">Análise Cognitiva · Tarefa SP 2026</div>
+    <h1 class="hero-title">O protocolo que<br><em>o cérebro</em><br>aprovaria.</h1>
+    <p class="hero-subtitle">
+      Uma análise dos fundamentos das Ciências Cognitivas que validam
+      a arquitetura do Tarefa SP 2026 — por que ele funciona
+      e o que a neurociência diz sobre cada escolha.
+    </p>
+    <a href="#analise" class="hero-cta">
+      Ver a análise
+      <svg viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="stat-num">6</div>
+      <div class="stat-label">Princípios validados</div>
+    </div>
+    <div class="hero-stat">
+      <div class="stat-num">12+</div>
+      <div class="stat-label">Pesquisadores citados</div>
+    </div>
+    <div class="hero-stat">
+      <div class="stat-num">↑ MLP</div>
+      <div class="stat-label">Memória de Longo Prazo</div>
+    </div>
+    <div class="hero-stat">
+      <div class="stat-num">✓</div>
+      <div class="stat-label">Cientificamente fundamentado</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ INTRO ═══════════════════ -->
+<div class="intro-strip">
+  <span class="strip-icon">🧠</span>
+  <div>
+    <strong>O que você vai ver a seguir:</strong> cada decisão de design do Tarefa SP 2026 mapeada diretamente a evidências da psicologia cognitiva, neurociência da aprendizagem e educação baseada em evidências.
+  </div>
+</div>
+
+<!-- ═══════════════════ MAIN ═══════════════════ -->
+<main id="analise">
+
+  <!-- SECTION 1: SPACING EFFECT -->
+  <div class="section-eyebrow reveal">Princípio 1</div>
+  <h2 class="section-heading reveal">Agrupamento de aulas e<br>o Efeito de Espaçamento</h2>
+
+  <!-- Spacing Diagram -->
+  <div class="diagram-section reveal" style="margin-bottom:80px">
+    <div class="diagram-bg"></div>
+    <div class="section-eyebrow">Visualização · Spacing Effect</div>
+    <h3 class="section-heading" style="font-size:1.5rem">Tarefa diária <span style="color:#f87171">vs.</span> Tarefa agrupada (semanal/quinzenal)</h3>
+
+    <div class="spacing-viz">
+      <!-- Timeline left -->
+      <div class="spacing-timeline">
+        <div class="timeline-label">Retenção ao longo do tempo</div>
+        <div class="timeline-bars">
+
+          <div style="font-size:0.72rem;color:rgba(255,255,255,.5);margin-bottom:4px;font-family:'DM Mono',monospace">❌ Modelo antigo — tarefa no mesmo dia</div>
+
+          <div class="timeline-row">
+            <div class="timeline-row-label">Dia 1</div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:92%;background:#ef4444;">
+                <div class="bar-dot" style="background:#ef4444;border-color:#ef4444"></div>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-row">
+            <div class="timeline-row-label">Dia 3</div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:45%;background:#ef4444;opacity:.7">
+                <div class="bar-dot" style="background:#ef4444;border-color:#ef4444"></div>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-row">
+            <div class="timeline-row-label">Dia 7</div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:18%;background:#ef4444;opacity:.4">
+                <div class="bar-dot" style="background:#ef4444;border-color:#ef4444"></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="font-size:0.72rem;color:rgba(255,255,255,.5);margin:12px 0 4px;font-family:'DM Mono',monospace">✓ Novo modelo — tarefa espaçada (semanal)</div>
+
+          <div class="timeline-row">
+            <div class="timeline-row-label">Aula</div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:90%;background:#22c55e;">
+                <div class="bar-dot" style="background:#22c55e;border-color:#22c55e"></div>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-row">
+            <div class="timeline-row-label">+ Gap</div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:55%;background:#22c55e;opacity:.6">
+                <div class="bar-dot" style="background:#22c55e;border-color:#22c55e"></div>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-row">
+            <div class="timeline-row-label">Tarefa</div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:82%;background:#22c55e;">
+                <div class="bar-dot" style="background:#22c55e;border-color:#22c55e"></div>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-row">
+            <div class="timeline-row-label">+30 dias</div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:70%;background:#22c55e;opacity:.8">
+                <div class="bar-dot" style="background:#22c55e;border-color:#22c55e"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Insight right -->
+      <div>
+        <div style="color:rgba(255,255,255,.9);font-size:0.9rem;line-height:1.8;margin-bottom:20px">
+          O <strong style="color:#fbbf24">esquecimento parcial</strong> que ocorre entre a aula e a tarefa é intencional. Ele cria uma <em style="color:#22d3ee">dificuldade desejável</em>: o esforço de recuperação fortalece o traço de memória de longo prazo.
+        </div>
+
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:6px;padding:18px 20px;margin-bottom:16px">
+          <div style="font-family:'DM Mono',monospace;font-size:0.6rem;color:#22d3ee;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px">Mecanismo</div>
+          <div style="font-size:0.8rem;color:rgba(255,255,255,.75);line-height:1.6">
+            Recuperar informação esquecida parcialmente ativa mais regiões hipocampais do que relembrar algo recente. Isso gera consolidação mais profunda na memória de longo prazo.
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <span style="background:rgba(34,211,238,.15);border:1px solid rgba(34,211,238,.3);color:#22d3ee;font-family:'DM Mono',monospace;font-size:0.6rem;padding:4px 10px;border-radius:3px">Ebbinghaus — Curva do Esquecimento</span>
+          <span style="background:rgba(34,211,238,.15);border:1px solid rgba(34,211,238,.3);color:#22d3ee;font-family:'DM Mono',monospace;font-size:0.6rem;padding:4px 10px;border-radius:3px">Bjork — Dificuldades Desejáveis</span>
+          <span style="background:rgba(34,211,238,.15);border:1px solid rgba(34,211,238,.3);color:#22d3ee;font-family:'DM Mono',monospace;font-size:0.6rem;padding:4px 10px;border-radius:3px">Spacing Effect</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: THREE BLOCKS -->
+  <div class="section-eyebrow reveal">Princípio 2</div>
+  <h2 class="section-heading reveal">Os três blocos da tarefa:<br>arquitetura da aprendizagem</h2>
+
+  <div class="blocks-row reveal">
+    <div class="block-panel bp-retomada">
+      <div class="block-num">Bloco 01</div>
+      <div class="block-icon">🔁</div>
+      <div class="block-name">Retomada</div>
+      <div class="block-desc">Recuperação ativa do que foi ensinado. O aluno traz à consciência, sem apoio, o conteúdo da aula anterior.</div>
+      <div class="block-science">
+        Retrieval Practice · Roediger & Karpicke<br>
+        Recuperação ativa &gt; re-estudo passivo
+      </div>
+    </div>
+    <div class="block-panel bp-aplicacao">
+      <div class="block-num">Bloco 02</div>
+      <div class="block-icon">⚙️</div>
+      <div class="block-name">Aplicação</div>
+      <div class="block-desc">Pensar sobre o significado e usar o conteúdo. Engajamento ativo com o material garante processamento profundo.</div>
+      <div class="block-science">
+        Processamento Profundo · Willingham<br>
+        "Memória é o resíduo do pensamento"
+      </div>
+    </div>
+    <div class="block-panel bp-sistematizacao">
+      <div class="block-num">Bloco 03</div>
+      <div class="block-icon">🔗</div>
+      <div class="block-name">Sistematização</div>
+      <div class="block-desc">Integrar o novo ao que já se sabe. Conectar conceitos cria redes semânticas robustas e transferíveis.</div>
+      <div class="block-science">
+        Elaborative Interrogation · Craik & Lockhart<br>
+        Níveis de Processamento
+      </div>
+    </div>
+  </div>
+
+  <!-- CARDS 6 PRINCIPLES -->
+  <div class="section-eyebrow reveal" style="margin-top:20px">Análise Completa</div>
+  <h2 class="section-heading reveal">Seis princípios cognitivos<br>em ação</h2>
+
+  <div class="cards-grid">
+
+    <!-- Card 1 -->
+    <div class="insight-card v-teal reveal">
+      <div class="card-accent"></div>
+      <div class="card-body">
+        <div class="card-number">01</div>
+        <div class="card-icon-wrap">⏱️</div>
+        <div class="card-tag">Efeito de Espaçamento</div>
+        <h3 class="card-title">Agrupamento de Aulas e Periodicidade</h3>
+        <p class="card-text">
+          Tarefas semanais ou quinzenais — em vez de uma por aula — acionam o <strong>Spacing Effect</strong>. O intervalo entre aprendizagem e tarefa cria esquecimento parcial intencional.
+        </p>
+        <div class="pull-quote">
+          "O esforço de recuperar algo parcialmente esquecido é mais eficaz do que rever algo ainda fresco."
+        </div>
+        <p class="card-text">
+          O resultado é um traço de memória mais forte, mais durável e mais resistente ao esquecimento futuro.
+        </p>
+        <div class="author-chips">
+          <span class="author-chip">Ebbinghaus</span>
+          <span class="author-chip">Bjork</span>
+          <span class="author-chip">Cepeda et al.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="insight-card v-amber reveal">
+      <div class="card-accent"></div>
+      <div class="card-body">
+        <div class="card-number">02</div>
+        <div class="card-icon-wrap">🔄</div>
+        <div class="card-tag">Retrieval Practice</div>
+        <h3 class="card-title">Bloco de Retomada e Recuperação Ativa</h3>
+        <p class="card-text">
+          Iniciar a tarefa <strong>recuperando o conteúdo sem apoio</strong> (Bloco de Retomada) aplica o Efeito de Testagem. Pesquisas mostram que este método supera o reestudo passivo em retenção de longo prazo.
+        </p>
+        <div class="pull-quote" style="border-color:#f59e0b;background:#fef3c7;color:#92400e">
+          "Recuperar informação da memória é mais eficaz para aprendizagem do que reler o mesmo material."
+        </div>
+        <p class="card-text">
+          O cérebro que recupera ativamente constrói caminhos neurais mais robustos do que o cérebro que recebe passivamente.
+        </p>
+        <div class="author-chips">
+          <span class="author-chip">Roediger & Karpicke</span>
+          <span class="author-chip">Testing Effect</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="insight-card v-rose reveal">
+      <div class="card-accent"></div>
+      <div class="card-body">
+        <div class="card-number">03</div>
+        <div class="card-icon-wrap">💬</div>
+        <div class="card-tag">Feedback de Erro · IA</div>
+        <h3 class="card-title">Questões Discursivas e Correção Imediata</h3>
+        <p class="card-text">
+          Questões discursivas em todas as tarefas exigem <strong>rotas de recuperação mais complexas</strong> do que múltipla escolha. O aluno precisa construir a resposta, não reconhecê-la.
+        </p>
+        <p class="card-text">
+          A correção imediata por IA fornece um <strong>sinal de erro informativo</strong> — não punitivo. Dehaene identifica o feedback rápido e preciso como o terceiro pilar neurológico da aprendizagem.
+        </p>
+        <div class="pull-quote" style="border-color:#f43f5e;background:#ffe4e6;color:#9f1239">
+          "O feedback de erro permite ao aluno atualizar seu modelo mental imediatamente, enquanto o engajamento ainda está ativo."
+        </div>
+        <div class="author-chips">
+          <span class="author-chip">Dehaene</span>
+          <span class="author-chip">Roediger</span>
+          <span class="author-chip">4 Pilares</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="insight-card v-sage reveal">
+      <div class="card-accent"></div>
+      <div class="card-body">
+        <div class="card-number">04</div>
+        <div class="card-icon-wrap">🏗️</div>
+        <div class="card-tag">Carga Cognitiva · CLT</div>
+        <h3 class="card-title">Andaime Cognitivo e Instrução Guiada</h3>
+        <p class="card-text">
+          O alinhamento das tarefas com <strong>Materiais Digitais e Learning Triggers</strong> (vídeos, textos-base) fornecidos antes da aplicação funciona como andaime cognitivo.
+        </p>
+        <p class="card-text">
+          Isso reduz a <strong>Carga Extrínseca</strong> (frustração por falta de guia) e libera os recursos da memória de trabalho para a <strong>Carga Germana</strong> — o aprendizado em si.
+        </p>
+        <div class="pull-quote" style="border-color:#22c55e;background:#dcfce7;color:#166534">
+          "Novatos precisam de instrução explícita. Exploração autônoma sem base gera sobrecarga cognitiva, não aprendizagem."
+        </div>
+        <div class="author-chips">
+          <span class="author-chip">Sweller — CLT</span>
+          <span class="author-chip">Kirschner</span>
+          <span class="author-chip">Carga Germana</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="insight-card v-indigo reveal">
+      <div class="card-accent"></div>
+      <div class="card-body">
+        <div class="card-number">05</div>
+        <div class="card-icon-wrap">📅</div>
+        <div class="card-tag">Revisão Espaçada · SARESP</div>
+        <h3 class="card-title">Tarefas Especiais e Revisão de Longo Prazo</h3>
+        <p class="card-text">
+          Revisões para a Prova Paulista e SARESP <strong>distribuídas ao longo do ano</strong> combatem a curva de esquecimento em larga escala.
+        </p>
+        <p class="card-text">
+          Para reter informações por meses ou anos, a revisão deve ocorrer em <strong>intervalos crescentes</strong>. Retomar um tema meses após o contato inicial sinaliza ao hipocampo que aquela informação é relevante para o futuro.
+        </p>
+        <div class="pull-quote" style="border-color:#818cf8;background:#e0e7ff;color:#3730a3">
+          "Revisões distribuídas no tempo produzem retenção incomparavelmente superior à revisão maciça (massed practice)."
+        </div>
+        <div class="author-chips">
+          <span class="author-chip">Pashler</span>
+          <span class="author-chip">Roediger</span>
+          <span class="author-chip">Spaced Retrieval</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="insight-card v-gold reveal">
+      <div class="card-accent"></div>
+      <div class="card-body">
+        <div class="card-number">06</div>
+        <div class="card-icon-wrap">🏆</div>
+        <div class="card-tag">Gamificação · Dopamina · IQ</div>
+        <h3 class="card-title">Copa da Escola e Índice de Qualidade</h3>
+        <p class="card-text">
+          O engajamento ativo é um <strong>pré-requisito neurológico para atenção</strong>. A gamificação ativa o circuito dopaminérgico de recompensa, sinaliza a importância do estímulo e facilita a plasticidade sináptica.
+        </p>
+        <p class="card-text">
+          O <strong>Índice de Qualidade (IQ)</strong>, ao medir acertos, valida se houve de fato uma mudança na memória de longo prazo — que é a definição técnica de aprendizagem segundo Kirschner e Sweller.
+        </p>
+        <div class="pull-quote" style="border-color:#f59e0b;background:#fef3c7;color:#b45309">
+          "Atenção sem motivação é frágil. O engajamento não substitui a recuperação, mas a torna possível."
+        </div>
+        <div class="author-chips">
+          <span class="author-chip">Dehaene — Engajamento</span>
+          <span class="author-chip">Kirschner & Sweller</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- COGNITIVE LOAD DIAGRAM -->
+  <div class="load-diagram reveal">
+    <div class="section-eyebrow">Visualização · Carga Cognitiva</div>
+    <h3 class="section-heading" style="font-size:1.5rem;margin-bottom:8px">Como o Tarefa SP gerencia<br>a memória de trabalho</h3>
+    <p style="font-size:0.85rem;color:var(--slate);margin-bottom:0">A memória de trabalho é limitada. Cada tipo de carga cognitiva compete pelo mesmo espaço.</p>
+
+    <div class="load-bars">
+      <div class="load-bar-item">
+        <div class="load-bar-label" style="color:#c0392b">❌ Modelo antigo</div>
+        <div class="load-bar-visual">
+          <div style="height:100%;background:linear-gradient(to top, #c0392b 60%, #f87171 80%, #fca5a5 100%);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px">
+            <span style="font-size:0.65rem;color:#fff;font-family:'DM Mono',monospace">EXTRÍNSECA alta</span>
+            <span style="font-size:0.6rem;color:rgba(255,255,255,.7);font-family:'DM Mono',monospace">confusion + frustração</span>
+          </div>
+        </div>
+        <div class="load-desc" style="color:#c0392b">Carga extrínseca (má instrução) domina. Sobra pouco espaço para o que importa.</div>
+      </div>
+      <div class="load-bar-item">
+        <div class="load-bar-label" style="color:#166534">✓ Com andaime cognitivo</div>
+        <div class="load-bar-visual">
+          <div style="height:22%;background:#dc2626;display:flex;align-items:center;justify-content:center">
+            <span style="font-size:0.58rem;color:#fff;font-family:'DM Mono',monospace">Extrínseca ↓</span>
+          </div>
+          <div style="height:28%;background:#d97706;display:flex;align-items:center;justify-content:center">
+            <span style="font-size:0.58rem;color:#fff;font-family:'DM Mono',monospace">Intrínseca (normal)</span>
+          </div>
+          <div style="height:50%;background:#166534;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px">
+            <span style="font-size:0.65rem;color:#fff;font-family:'DM Mono',monospace;font-weight:600">GERMANA ↑↑</span>
+            <span style="font-size:0.58rem;color:rgba(255,255,255,.8);font-family:'DM Mono',monospace">aprendizagem real</span>
+          </div>
+        </div>
+        <div class="load-desc" style="color:#166534">Com material de apoio, a carga germana — o aprendizado — domina o espaço cognitivo.</div>
+      </div>
+      <div class="load-bar-item">
+        <div class="load-bar-label" style="color:var(--teal)">🎯 Ideal (S3–S4)</div>
+        <div class="load-bar-visual">
+          <div style="height:10%;background:#dc2626;display:flex;align-items:center;justify-content:center">
+            <span style="font-size:0.55rem;color:#fff;font-family:'DM Mono',monospace">Ext. mín.</span>
+          </div>
+          <div style="height:20%;background:#d97706;display:flex;align-items:center;justify-content:center">
+            <span style="font-size:0.55rem;color:#fff;font-family:'DM Mono',monospace">Intrínseca</span>
+          </div>
+          <div style="height:70%;background:linear-gradient(to top, #0e7490, #22d3ee);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px">
+            <span style="font-size:0.7rem;color:#fff;font-family:'DM Mono',monospace;font-weight:600">GERMANA ↑↑↑</span>
+            <span style="font-size:0.58rem;color:rgba(255,255,255,.85);font-family:'DM Mono',monospace">consolidação máxima</span>
+          </div>
+        </div>
+        <div class="load-desc" style="color:var(--teal)">Com espaçamento + recuperação ativa, a carga germana alcança seu máximo produtivo.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONCLUSION -->
+  <div class="conclusion reveal">
+    <div class="conclusion-bg"></div>
+    <span class="conclusion-icon">🧠</span>
+    <h2 class="conclusion-heading">Conclusão da Análise</h2>
+    <p class="conclusion-text">
+      O protocolo do Tarefa SP 2026 substitui o modelo de <strong style="color:#f87171">"exposição de massa"</strong> — tarefas diárias e repetitivas sem espaçamento — por um modelo de <strong style="color:#4ade80">prática distribuída e recuperação ativa</strong>.
+      <br><br>
+      Essas são as estratégias com as maiores evidências de impacto na aprendizagem duradoura, documentadas por décadas de pesquisa em psicologia cognitiva e neurociência da educação.
+    </p>
+    <div class="conclusion-verdict">
+      ✓ Cientificamente fundamentado e validado
+    </div>
+  </div>
+
+  <!-- REFS -->
+  <div class="refs reveal">
+    <div class="refs-title">Referências teóricas</div>
+    <div class="refs-list">
+      <span class="ref-chip">Ebbinghaus — Curva do Esquecimento (1885)</span>
+      <span class="ref-chip">Bjork — Desirable Difficulties</span>
+      <span class="ref-chip">Roediger & Karpicke — Testing Effect (2006)</span>
+      <span class="ref-chip">Willingham — Why Don't Students Like School</span>
+      <span class="ref-chip">Craik & Lockhart — Levels of Processing</span>
+      <span class="ref-chip">Dehaene — How We Learn (2020)</span>
+      <span class="ref-chip">Sweller — Cognitive Load Theory (1988)</span>
+      <span class="ref-chip">Kirschner — Why Minimally Guided Fails</span>
+      <span class="ref-chip">Pashler — Spacing Effects in Learning</span>
+      <span class="ref-chip">Kahneman — Thinking Fast and Slow</span>
+    </div>
+  </div>
+
+</main>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Stagger cards
+document.querySelectorAll('.cards-grid .insight-card').forEach((card, i) => {
+  card.style.transitionDelay = (i * 0.08) + 's';
+});
+</script>
+</body>
+</html>
